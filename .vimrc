@@ -1,59 +1,184 @@
-"Linux/Mac ~/.vimrc
-"          ~/.vim/
-"Windows ~/_vimrc or ~/vimfiles/vimrc
-"        ~/vimfiles/
-"mkdir -p ~/.vim/bundle
-"cd ~/.vim/bundle
-"git clone https://github.com/Shougo/neobundle.vim.git
-"git clone https://github.com/davidhalter/jedi-vim.git
+" ============================================================================
+" Vim Configuration File (.vimrc)
+" ============================================================================
+"
+" インストール場所:
+"   Linux/Mac: ~/.vimrc
+"   Windows:   ~/_vimrc または ~/vimfiles/vimrc
+"
+" 設定ディレクトリ:
+"   Linux/Mac: ~/.vim/
+"   Windows:   ~/vimfiles/
+"
+" ============================================================================
 
+" ============================================================================
+" 基本設定
+" ============================================================================
+
+" Vi互換モードをオフ（Vimの拡張機能を有効化）
 set nocompatible
+
+" バッファを保存しなくても他のバッファを表示できるようにする
 set hidden
+
+" ============================================================================
+" アンドゥ（取り消し）設定
+" ============================================================================
+
+" アンドゥファイルを有効化（Vimを閉じても編集履歴を保持）
 set undofile
 
-"if has('vim_starting')
-"endif
-set runtimepath+=~/.vim/bundle/neobundle.vim
-call neobundle#begin(expand('~/.vim/bundle/'))
-NeoBundleFetch 'Shougo/neobundle.vim'
-NeoBundle 'https://github.com/davidhalter/jedi-vim.git'
-call neobundle#end()
+" アンドゥファイルの保存場所を指定
+" ディレクトリが存在しない場合は作成する
+if has('persistent_undo')
+  let s:undodir = expand('~/.vim/undo')
+  if !isdirectory(s:undodir)
+    call mkdir(s:undodir, 'p')
+  endif
+  let &undodir = s:undodir
+endif
 
+" ============================================================================
+" 文字コード・改行コード設定
+" ============================================================================
+
+" ファイル読み込み時の文字コード自動判別（優先順位順）
 set fileencodings=utf-8,cp932,euc-jp,sjis,iso-2022-jp
+
+" Vim内部で使用する文字コード
 set encoding=utf-8
+
+" 改行コードの自動判別（優先順位順）
 set fileformats=unix,dos,mac
+
+" 新規ファイル作成時の改行コード
 set fileformat=unix
+
+" ============================================================================
+" 検索設定
+" ============================================================================
+
+" 検索時に大文字小文字を区別しない
 set ignorecase
+
+" 検索文字列に大文字が含まれている場合は区別する
 set smartcase
+
+" インクリメンタルサーチ（入力中から検索を開始）
 set incsearch
+
+" 検索結果をハイライト表示
 set hlsearch
+
+" 対応する括弧を強調表示
 set showmatch
+
+" 括弧の対応表示時間（0.1秒単位）
 set matchtime=2
+
+" ============================================================================
+" 表示設定
+" ============================================================================
+
+" 現在の行をハイライト表示
 set cursorline
+
+" 不可視文字を表示
 set list
+
+" 不可視文字の表示記号を設定
+" tab:タブ文字, trail:行末スペース, extends:画面右端, precedes:画面左端
+" nbsp:非改行スペース, eol:改行
 set listchars=tab:»-,trail:-,extends:»,precedes:«,nbsp:%,eol:↲
+
+" 行番号を表示
 set number
+
+" 入力中のコマンドを表示
 set showcmd
+
+" ステータスラインを常に表示
 set laststatus=2
+
+" ステータスラインの表示内容
+" %F:ファイルパス, %y:ファイルタイプ, %r:読み込み専用, %m:変更フラグ
+" %h:ヘルプバッファ, %l:行番号, %L:総行数, %c:列番号, %p:ファイル内位置(%)
 set statusline=%F\ %y\ \ %r%m%h\ %=[%l/%L:%c]\ [%p%%]
+
+" 矩形選択時に文字が無くても右へ進める
 set virtualedit=block
+
+" 長い行を折り返して表示
 set wrap
+
+" 自動改行を無効化（0で無効）
 set textwidth=0
+
+" バックスペースキーで削除できるものを指定
+" start:挿入モード開始位置より前, indent:自動インデント, eol:改行
 set backspace=start,indent,eol
+
+" コマンドライン補完を強化
 set wildmenu wildmode=list:full
+
+" カーソルを行頭/行末で止まらないようにする
 set whichwrap=b,s,h,l,<,>,[,]
+
+" ============================================================================
+" インデント・タブ設定
+" ============================================================================
+
+" タブをスペースに展開
 set expandtab
+
+" タブ幅（スペース数）
 set tabstop=2
+
+" 自動インデント時のスペース数
 set shiftwidth=2
+
+" ============================================================================
+" バックアップ・スワップファイル設定
+" ============================================================================
+
+" 上書き前のバックアップファイルを作成しない
 set nowritebackup
+
+" バックアップファイルを作成しない
 set nobackup
+
+" スワップファイルを作成しない
 set noswapfile
+
+" ============================================================================
+" ビープ音設定
+" ============================================================================
+
+" ビープ音を無効化（ビジュアルベル）
 set t_vb=
+
+" ビジュアルベルも無効化
 set novisualbell
+
+" ============================================================================
+" クリップボード設定
+" ============================================================================
+
+" OSのクリップボードを使用（ヤンクでコピー、プットで貼り付け）
 set clipboard+=unnamed
 
+" ============================================================================
+" キーマッピング
+" ============================================================================
+
+" インサートモードで jj を押すとエスケープ
 inoremap jj <Esc>
+
+" Esc連打で検索ハイライトを解除
 nmap <silent> <Esc><Esc> :nohlsearch<CR>
+
+" 検索後に結果を画面中央に表示
 nnoremap n nzz
 nnoremap N Nzz
 nnoremap * *zz
@@ -61,17 +186,34 @@ nnoremap # #zz
 nnoremap g* g*zz
 nnoremap g# g#zz
 
-autocmd BufNewFile,BufRead *.py nnoremap <C-e> :!python %
+" ============================================================================
+" マウス設定
+" ============================================================================
 
+" マウス操作を有効化（ターミナルでも使用可能な場合）
 if has('mouse')
   set mouse=a
 endif
 
-highlight Normal ctermbg=black ctermfg=grey
-highlight StatusLine term=none cterm=none ctermfg=black ctermbg=grey
-highlight CursorLine term=none cterm=none ctermfg=none ctermbg=darkgray
-syntax on
-let python_highlight_all=1
+" ============================================================================
+" カラー・シンタックス設定
+" ============================================================================
 
-NeoBundleCheck
+" 背景色と文字色を設定
+highlight Normal ctermbg=black ctermfg=grey
+
+" ステータスラインの色を設定
+highlight StatusLine term=none cterm=none ctermfg=black ctermbg=grey
+
+" カーソル行のハイライト色を設定
+highlight CursorLine term=none cterm=none ctermfg=none ctermbg=darkgray
+
+" シンタックスハイライトを有効化
+syntax on
+
+" ============================================================================
+" ファイルタイプ設定
+" ============================================================================
+
+" ファイルタイプ別のプラグインとインデントを有効化
 filetype plugin indent on
